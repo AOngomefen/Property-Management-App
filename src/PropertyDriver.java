@@ -24,48 +24,26 @@ public class PropertyDriver {
     public static void main(String[] args) {
 
         // Create a management company
-        ManagementCompany company = new ManagementCompany("Campus Realty", "123-45-6789");
+        ManagementCompany mc = new ManagementCompany("SunBelt Realty", "TX-98765");
 
         // Create properties and add them to the company
-        Property p1 = new Property("Apt 1", "Rockville", 1200.0, "Bob");
-        Property p2 = new Property("Apt 2", "Silver Spring", 1500.0, "Carol");
-        Property p3 = new Property("Condo 3", "Bethesda", 2000.0, "Dave");
+        Property p1 = new Property("Sunny Villa", "Rockville", 1500.00, "John Smith");
+        Property p2 = new Property("Oak House", "Bethesda", 2000.00, "Jane Doe");
+        Property p3 = new Property("River View", "Gaithersburg", 1800.00, "Bob Lee");
 
-        company.addProperty(p1);
-        company.addProperty(p2);
-        company.addProperty(p3);
+        mc.addProperty(p1);
+        mc.addProperty(p2);
+        mc.addProperty(p3);
+
+        // Create p4 as a copy of p1 using the Property copy constructor
+        Property p4 = new Property(p1);
+        mc.addProperty(p4);
 
         // Print the company info (demonstrates toString and aggregation)
-        System.out.println("=== Original Company ===");
-        System.out.println(company);
-        System.out.println();
+        System.out.println(mc.toString());
 
-        // Demonstrate the copy constructor (deep copy)
-        ManagementCompany companyCopy = new ManagementCompany(company);
-
-        System.out.println("=== Copied Company ===");
-        System.out.println(companyCopy);
-        System.out.println();
-
-        // Show that the copy is independent (deep copy verification)
-        companyCopy.getProperty(0).setRentAmount(9999.0);
-
-        System.out.println("After changing rent in the copy:");
-        System.out.println("Original Apt 1 rent: " + company.getProperty(0).getRentAmount());
-        System.out.println("Copied Apt 1 rent:   " + companyCopy.getProperty(0).getRentAmount());
-        System.out.println();
-
-        // Demonstrate the Property copy constructor
-        Property originalProp = new Property("Studio 5", "Gaithersburg", 900.0, "Eve");
-        Property copiedProp = new Property(originalProp);
-
-        System.out.println("=== Property Copy Constructor Demo ===");
-        System.out.println("Original: " + originalProp.getPropertyName());
-        System.out.println("Copy:     " + copiedProp.getPropertyName());
-        System.out.println();
-
-        // Print total rent and property count
-        System.out.println("Total properties: " + company.getPropertyCount());
-        System.out.println("Total rent:       $" + company.totalRent());
+        // Print total property count and total rent
+        System.out.println("Total Properties: " + mc.getPropertyCount());
+        System.out.println("Total Rent: " + mc.totalRent());
     }
 }
